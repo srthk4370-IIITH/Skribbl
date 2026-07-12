@@ -7,10 +7,11 @@ export class Room
     // We can either have one round robin round or have incentivized drawer points. (Will explain)
     currentWord : string | null;
     currentDrawer : string | null;
-    players : Map<string, Player>; //string is jwt token and Player is the player object
+    players : Map<string, Player>; //string is username and Player is the player object
     drawer : string[]; //Array of tokens
     inGame : boolean;
     //answeredAlready (we need this but how to implement it best. We will need in order of answering.)
+    answeredAlready : string[]; //Array of tokens
     constructor(roomid : string)
     {
         this.roomid = roomid;
@@ -18,6 +19,7 @@ export class Room
         this.currentDrawer = null;
         this.players = new Map<string, Player>();
         this.drawer = [];
+        this.answeredAlready = [];
         this.inGame = false;
     }
     public addPlayer(player : Player) : void
@@ -33,6 +35,7 @@ export class Room
         this.currentWord = null;
         this.currentDrawer = null;
         //return the points of the players after calculating.
+
     }
     public startRound() : string | null
     {

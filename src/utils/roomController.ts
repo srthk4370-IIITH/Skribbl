@@ -27,6 +27,7 @@ export class RoomController
         {
             const room = RoomController.rooms.get(roomId);
             room?.addPlayer(player);
+            RoomController.broadcastMessage(roomId, JSON.stringify({type: "connect", id: player.getUsername(), message: `${player.getUsername()} has joined the room.`}));
             return true;
         }
         catch(e)
@@ -41,6 +42,7 @@ export class RoomController
         {
             const room = RoomController.rooms.get(roomId);
             room?.removePlayer(username);
+            RoomController.broadcastMessage(roomId, JSON.stringify({type: "disconnect", id: username, message: `${username} has left the room.`})); 
             return true;
         }
         catch(e)

@@ -52,7 +52,10 @@ export const joinRoom = (req: Request, res: Response) : any =>
     {
         return res.status(404).json({error: "Room not found."});
     }
-
+    if(RoomController.rooms.get(roomId)?.inGame)
+    {
+        return res.status(400).json({error: "Room is already in progress."});
+    }
     return res.status(200).json({message: "Joining room...", roomid: roomId});
 }
 
