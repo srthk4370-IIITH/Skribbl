@@ -25,6 +25,16 @@ export const CORS_ORIGIN = process.env.CORS_ORIGIN ?? true;
 export const MAX_PLAYERS = 20;
 
 /**
+ * Floor on players before a round can start. Hosts do not count towards it.
+ *
+ * Three means one drawer and two guessers, which is the smallest room where
+ * the game is actually itself: with two, the single guesser either gets it —
+ * and the drawer banks the full 110 for an audience of one — or does not, and
+ * both of them score nothing. Neither outcome says anything about the drawing.
+ */
+export const MIN_PLAYERS = 3;
+
+/**
  * Cost factor for the broadcast word hash. Guessers run bcrypt.compare in the
  * browser on every guess, so this trades brute-force resistance against phone
  * battery. 8 keeps a compare near 25ms on a mid-range device.

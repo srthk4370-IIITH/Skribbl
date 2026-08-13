@@ -97,11 +97,11 @@ export function roomWebsocket(wss: WebSocketServer): void {
     });
 
     ws.on("close", () => {
-      RoomController.detach(room, username, isAdmin);
+      RoomController.detach(room, username, isAdmin, ws);
     });
 
     ws.on("error", () => {
-      RoomController.detach(room, username, isAdmin);
+      RoomController.detach(room, username, isAdmin, ws);
     });
   });
 }

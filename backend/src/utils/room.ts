@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { Player } from "./player";
-import { WORD_HASH_COST, MAX_PLAYERS } from "./config";
+import { WORD_HASH_COST, MAX_PLAYERS, MIN_PLAYERS } from "./config";
 import { normalise, pickWord, wordShape } from "./wordplay";
 import type {
   ChatEntry,
@@ -63,6 +63,9 @@ export class Room {
   public word: string | null = null;
   /** The answer from the round that just finished, for the break screen. */
   public lastWord: string | null = null;
+  /** Who drew that round, and what it earned them. Both for the break screen. */
+  public lastDrawer: string | null = null;
+  public lastDrawerBonus = 0;
   public wordHash: string | null = null;
   public hints: [number, number, string][] = [];
   public secondsLeft = 0;
@@ -164,6 +167,13 @@ export class Room {
   public startRound(): string | null {
     if (this.phase === "drawing") return "A round is already running.";
     if (this.phase === "gameOver") return "The game is over. Start a new one first.";
+    if (this.players.size < MIN_PLAYERS) {
+      return `Need ${MIN_PLAYERS} players to start. There ${
+        this.players.size === 1 ? "is 1" : `are ${this.players.size}`
+      }.`;
+    }
+    // Shifted only once every other check has passed, or a refused start would
+    // quietly eat somebody's turn in the queue.
     const next = this.drawerQueue.shift();
     if (!next) return "Nobody is in the draw queue.";
 
@@ -180,6 +190,8 @@ export class Room {
     this.strokes = [];
     this.chat = [];
     this.lastWord = null;
+    this.lastDrawer = null;
+    this.lastDrawerBonus = 0;
     for (const player of this.players.values()) player.guessedAt = null;
 
     this.pushChat("system", "room", `${next} is drawing. Round ${this.round}.`, "all");
@@ -253,6 +265,8 @@ export class Room {
 
     const word = this.word;
     this.lastWord = word;
+    this.lastDrawer = this.currentDrawer;
+    this.lastDrawerBonus = bonus;
     this.pushChat("system", "room", `The word was "${word}".`, "all");
     this.phase = "roundEnd";
     this.word = null;
@@ -277,6 +291,8 @@ export class Room {
     this.currentDrawer = null;
     this.strokes = [];
     this.lastWord = null;
+    this.lastDrawer = null;
+    this.lastDrawerBonus = 0;
     for (const player of this.players.values()) player.guessedAt = null;
     this.pushChat("system", "room", reason, "all");
   }
@@ -299,6 +315,8 @@ export class Room {
     this.round = 0;
     this.word = null;
     this.lastWord = null;
+    this.lastDrawer = null;
+    this.lastDrawerBonus = 0;
     this.wordHash = null;
     this.hints = [];
     this.secondsLeft = 0;
@@ -370,6 +388,8 @@ export class Room {
       standings: this.standings(),
       word: seesWord ? this.word : null,
       lastWord: this.lastWord,
+      lastDrawer: this.lastDrawer,
+      lastDrawerBonus: this.lastDrawerBonus,
     };
   }
 }

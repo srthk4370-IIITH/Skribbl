@@ -164,12 +164,33 @@ export class RoomController {
 
   /* ------------------------------------------------------- connect/detach */
 
+  /**
+   * A second connection under the same name replaces the first.
+   *
+   * The one being replaced is closed here, deliberately and with a 4000-range
+   * code, which both clients treat as a refusal they must not retry. Leaving it
+   * open instead produced the worst bug in the game: the old socket would later
+   * fire `close`, and `detach` would tear down the registration belonging to the
+   * *new* one. The surviving tab then sat there receiving nothing, looking
+   * frozen — and it hit hosts hardest, because they are the ones with two tabs
+   * open, and a host who stops receiving state cannot start the next round.
+   */
   public static attach(room: Room, username: string, isHost: boolean, ws: WebSocket): void {
     if (isHost) {
+      const previous = room.hosts.get(username);
+      // Register first, close second. `close()` can emit `close` synchronously,
+      // and if it does before the new socket is in the map, `detach` sees the
+      // old socket as the current one, passes its own guard, and tears the
+      // registration down — with no hosts and no players that destroys the
+      // room outright. Measured: reversing these two lines took the room from
+      // alive to a 404 the instant a host opened a second tab.
       room.hosts.set(username, ws);
+      if (previous && previous !== ws) previous.close(4000, "Opened somewhere else");
     } else {
       const player = room.addPlayer(username);
+      const previous = player.websocket;
       player.attach(ws);
+      if (previous && previous !== ws) previous.close(4000, "Opened somewhere else");
       // The drawer made it back inside the grace window.
       if (room.drawerGrace && room.currentDrawer === username) {
         clearTimeout(room.drawerGrace);
@@ -185,12 +206,17 @@ export class RoomController {
     if (room.strokes.length > 0) {
       RoomController.send(ws, { type: "canvas:replay", strokes: room.strokes });
     }
-    RoomController.broadcast(room, { type: "state:dirty" }, username);
     RoomController.pushState(room);
   }
 
-  public static detach(room: Room, username: string, isHost: boolean): void {
+  /**
+   * `ws` is the socket that actually closed. A close arriving from a connection
+   * that has already been replaced must be ignored entirely, or it evicts the
+   * live one — see `attach`.
+   */
+  public static detach(room: Room, username: string, isHost: boolean, ws: WebSocket): void {
     if (isHost) {
+      if (room.hosts.get(username) !== ws) return;
       room.hosts.delete(username);
       if (room.hosts.size === 0 && room.players.size === 0) {
         RoomController.destroyRoom(room.roomid);
@@ -202,6 +228,7 @@ export class RoomController {
 
     const player = room.players.get(username);
     if (!player) return;
+    if (player.websocket !== ws) return;
     player.detach();
 
     // Seat is kept so the player can come back with their score intact.

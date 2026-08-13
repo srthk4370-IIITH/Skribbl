@@ -7,6 +7,13 @@ import { Ticker } from "@/components/primitives";
 import { WordSlots } from "@/components/Doodle";
 import { useStore } from "@/lib/store";
 
+/**
+ * Mirrors MIN_PLAYERS in backend/src/utils/config.ts. The server refuses a
+ * start below this either way; this only decides what the host is told before
+ * they press the button.
+ */
+const MIN_PLAYERS = 3;
+
 /* -------------------------------------------------------------------------- */
 /* Scores                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -339,7 +346,8 @@ export function HostDeck() {
 
   const running = room.phase === "drawing";
   const finished = room.phase === "gameOver";
-  const canStart = room.drawerQueue.length > 0 && !finished;
+  const short = MIN_PLAYERS - room.players.length;
+  const canStart = room.drawerQueue.length > 0 && short <= 0 && !finished;
 
   return (
     <div className="flex flex-col gap-4 p-4">
@@ -420,10 +428,13 @@ export function HostDeck() {
         )}
       </AnimatePresence>
 
-      {/* Only explain the disabled start button, not the other two states. */}
+      {/* Only explain the disabled start button, not the other two states, and
+          name the reason that is actually blocking rather than both. */}
       {!canStart && !finished && !running && (
         <p className="type-num text-[12px] text-ink-faint">
-          Add at least one name to the queue first.
+          {short > 0
+            ? `${MIN_PLAYERS} players needed to start. ${short} more to go.`
+            : "Add at least one name to the queue first."}
         </p>
       )}
 

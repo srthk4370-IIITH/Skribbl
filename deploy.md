@@ -138,17 +138,24 @@ of a 404.
 
 ## 3. Two minutes of testing before anyone arrives
 
+**You need three devices besides the host**, because a round will not start
+under three players — one drawer and two guessers is the smallest room where
+the result says anything about the drawing. The host does not count.
+
 1. Open the Pages URL. Landing page loads.
 2. **Host a room** → name `adminDecore` → your password → room code appears.
 3. On your **phone, on mobile data** (not the wifi): open the same URL, join
    with the code. You should appear in the host's player list.
-4. Phone: "Put me in the queue". Host: Start game. The phone gets the word.
-5. Draw on the phone. The host's screen should show the strokes arriving.
-6. Another device: type the word into the guess box. It turns green and scores.
-7. Host: "End round now" → the round card shows the word and who got it.
-8. Host: "End game" → standings. "New game" → back to the lobby.
+4. Get two more devices into the same room. Until there are three players the
+   host's Start button stays disabled and says how many more are needed.
+5. One phone: "Put me in the queue". Host: Start game. That phone gets the word.
+6. Draw on it. The host's screen should show the strokes arriving.
+7. Another device: type the word into the guess box. It turns green and scores.
+8. Host: "End round now" → the round card shows the word, who got it, and what
+   the drawer earned.
+9. Host: "End game" → standings. "New game" → back to the lobby.
 
-If step 5 fails, the socket layer is wrong and everything else is cosmetic.
+If step 6 fails, the socket layer is wrong and everything else is cosmetic.
 
 ---
 
@@ -168,8 +175,10 @@ so people put their own names down and you are not typing them in all evening.
    and every room dies. Freeze the repo before people arrive.
 2. **The host tab stays open and the laptop stays awake.** A room is destroyed
    the moment it has no host *and* no connected player. Mains power, sleep off.
-3. **Twenty players per room, enforced.** The twenty-first is refused by both
-   the join call and the socket. Run a second room if you need more.
+3. **Three players minimum, twenty maximum, both enforced.** Under three the
+   Start button will not fire; the twenty-first joiner is refused by both the
+   join call and the socket. Run a second room if you need more than twenty.
+   Hosts count towards neither.
 4. **Latecomers cannot join mid-round.** End the round, let them in, start the
    next one.
 5. **Names are held until the room dies.** Someone who clears their browser and

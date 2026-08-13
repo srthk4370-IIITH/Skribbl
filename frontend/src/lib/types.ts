@@ -56,6 +56,9 @@ export type RoomState = {
   word: string | null;
   /** The answer to the round that just ended. Null while a round runs. */
   lastWord: string | null;
+  /** Who drew that round, and what it paid them. Both for the break screen. */
+  lastDrawer: string | null;
+  lastDrawerBonus: number;
 };
 
 /** A guess the client rendered locally because it never left the browser. */

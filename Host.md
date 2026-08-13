@@ -190,8 +190,14 @@ http://10.2.143.81:5173
    port 3000 is closed while 5173 is open.
 4. Nothing loads at all → firewall, wrong IP, or client isolation (§6).
 
-Then do one full round with two phones before the room fills up: host a room,
-both phones join, start a round, draw on one, guess on the other.
+Then do one full round before the room fills up. **This needs three phones**,
+not two: a round will not start under three players, since one drawer and two
+guessers is the smallest room where the result says anything about the drawing.
+The host does not count towards it. Host a room, get all three in, put one in
+the queue, start a round, draw on that one and guess on another.
+
+Reaching the network is a one-phone test (above). Playing a round is a
+three-phone test. Do not discover the difference at 9pm.
 
 ---
 
@@ -216,7 +222,7 @@ TCP port 3000 being reachable from a given phone. A campus firewall policy, a
 different VLAN on a different building's APs, or the wifi's guest network
 could still block it, and none of that can be tested from one laptop. So:
 
-> Do the two-phone test in §5 **in the actual room, on the actual wifi, an
+> Do the three-phone test in §5 **in the actual room, on the actual wifi, an
 > hour before people arrive** — not at home, and not on a different floor.
 
 **The IP will change.** The address is DHCP-assigned. Reconnect to the wifi,
@@ -271,8 +277,10 @@ not the network:
    powercfg /change standby-timeout-ac 0
    powercfg /change monitor-timeout-ac 0
    ```
-4. **Twenty players per room, enforced** by both the join call and the socket.
-   Run a second room if you need more.
+4. **Three players minimum, twenty maximum, both enforced.** Under three the
+   Start button will not fire. The twenty-first joiner is refused by both the
+   join call and the socket; run a second room if you need more. The host
+   counts towards neither.
 5. **Latecomers cannot join mid-round.** End the round, let them in, start the
    next one.
 6. **A drawer who disconnects voids the round** after five seconds. Say it out

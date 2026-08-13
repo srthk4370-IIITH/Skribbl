@@ -311,9 +311,20 @@ function RoundBreak() {
           <p className="type-label text-ink-faint">
             {room.lastWord ? `Round ${room.round} is done` : "Round voided"}
           </p>
-          <p className="type-display mt-3 text-[30px] text-ink">
+          <p className="type-display mt-3 text-[30px] break-words text-ink">
             {room.lastWord ?? "The drawer dropped"}
           </p>
+          {/* The drawer's own result. Without this the one person the round was
+              built around is the only one told nothing — and now that an
+              unguessed drawing pays zero, they would not know why. */}
+          {room.lastWord && room.lastDrawer && (
+            <p className="type-num mt-3 text-[13px] text-ink-dim">
+              <span className="text-signal">{room.lastDrawer}</span>
+              {room.lastDrawerBonus > 0
+                ? ` drew it, and takes +${room.lastDrawerBonus}`
+                : " drew it. Nobody got there, so it pays nothing."}
+            </p>
+          )}
         </div>
 
         <ul className="max-h-[260px] overflow-y-auto">
