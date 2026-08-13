@@ -217,12 +217,19 @@ firewall, and everyone opens `http://192.168.1.42:5173`. Same wifi required.
 
 ## 7. Changing the words
 
-`backend/src/utils/words.ts` — that file and nothing else. 236 entries, plain
+`backend/src/utils/words.ts` — that file and nothing else. 190 entries, plain
 lowercase strings, single words wherever possible. Edit, redeploy, done.
+
+The list is written for one room on one evening: IIIT Hyderabad, at a Decore
+event. So it is campus life and design work and nothing else — buildings,
+hostel, mess, acads, Felicity, Hyderabad, and the tools and artefacts of
+design. Campus names change; check the campus, hostel and mess blocks against
+what things are actually called this year before you run it.
 
 The bar for a word: could somebody put it on paper in eighty seconds and have
 the room name it? If two people would draw it completely differently, cut it —
-guessers will never land on the same word.
+guessers will never land on the same word. And nothing that can only be drawn
+by writing the word out.
 
 The list is never sent to any client, the host included. Only a bcrypt hash of
 the current word ever leaves the server, which is what lets a guess be checked

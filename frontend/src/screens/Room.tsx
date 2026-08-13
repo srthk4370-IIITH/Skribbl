@@ -184,6 +184,15 @@ function Stage() {
   const [tab, setTab] = useState<"guesses" | "room">("guesses");
   if (!room) return null;
 
+  /**
+   * The drawer cannot type a guess — their input reads "You are drawing" and
+   * is disabled — so the bottom panel is worth far less to them than paper is.
+   * They get it at a quarter of the screen instead of a third, and the canvas
+   * takes the difference. Guessers keep the taller feed, which is the half of
+   * the screen they are actually working in.
+   */
+  const drawing = isDrawing && room.phase === "drawing";
+
   return (
     /**
      * Desktop: three columns, everything visible at once. Phones: the canvas
@@ -191,7 +200,14 @@ function Stage() {
      * slice at the bottom, so the guess box is always under your thumb rather
      * than a scroll away from the drawing you are trying to name.
      */
-    <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)_minmax(0,34dvh)] lg:grid-cols-[260px_1fr_320px] lg:grid-rows-1">
+    <div
+      className={cn(
+        "grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[260px_1fr_320px] lg:grid-rows-1",
+        drawing
+          ? "grid-rows-[minmax(0,1fr)_minmax(0,25dvh)]"
+          : "grid-rows-[minmax(0,1fr)_minmax(0,34dvh)]",
+      )}
+    >
       <aside className="hidden min-h-0 flex-col border-r border-line lg:flex">
         <Panel title="Up next" className="min-h-0 flex-1 border-0 border-b">
           <DrawerQueue />

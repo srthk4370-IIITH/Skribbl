@@ -24,8 +24,21 @@ const WIDTHS = [3, 7, 14, 26];
  * Every client draws into the same logical box, letterboxed inside whatever
  * space it has. Without this the drawer and a watcher have different aspect
  * ratios and the same normalised point lands somewhere else on each screen.
+ *
+ * This is shared by every client, so it cannot be made responsive — a phone
+ * and a laptop must agree on it or their drawings do not line up. Which means
+ * picking the one shape that suits the screen the game is actually played on,
+ * and that is a phone held upright.
+ *
+ * Measured on a 390x844 phone: the space left for the canvas there is 390x377,
+ * near enough square. The old 16:10 frame drew into 390x244 of it and threw
+ * away a third of the height; 4:3 still wasted 84px. Square wastes 13px, and
+ * is about a quarter more paper than 4:3.
+ *
+ * A laptop loses some width in exchange, which it has in abundance, and gets a
+ * sheet of paper rather than a letterbox.
  */
-const FRAME_ASPECT = 16 / 10;
+const FRAME_ASPECT = 1;
 
 /** Outbound cadence for the stroke being drawn right now. */
 const STROKE_MS = 40;

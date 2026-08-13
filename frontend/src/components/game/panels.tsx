@@ -272,7 +272,11 @@ export function RoundHUD() {
           </span>
         </div>
 
-        <div className="min-w-[160px] flex-1 sm:min-w-[200px]">
+        {/* On a phone this is pushed to its own full-width row, so the slots
+            get the whole screen and the meta above them stays on one line.
+            Left to wrap on its own it produced three ragged rows and ate the
+            canvas. From sm up it goes back to being the middle column. */}
+        <div className="order-last w-full min-w-0 sm:order-none sm:min-w-[200px] sm:flex-1">
           {room.phase !== "drawing" && room.lastWord ? (
             <div className="flex flex-col gap-1.5">
               <span className="type-label text-ink-faint">The word was</span>
