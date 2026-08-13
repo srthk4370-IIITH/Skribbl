@@ -15,9 +15,16 @@ import type {
 let chatSeq = 0;
 
 /**
- * Points model. A guesser earns on speed and loses a little to everyone who
- * beat them; the drawer earns on how much of the room actually solved it. Both
- * land in the same 40-120 band, so nobody games the queue for points.
+ * Points model.
+ *
+ * A guesser earns on speed and loses a little to everyone who beat them: 110
+ * for an instant solve down to a floor of 40 for a late one at the back of the
+ * queue.
+ *
+ * The drawer earns on how much of the room actually solved it, over the same
+ * 45-110 band. Equal ceilings on purpose — over a game everybody draws once
+ * per pass of the queue, so if drawing paid less than guessing the queue would
+ * be a tax, and if it paid more people would game it.
  */
 export function guessPoints(order: number, secondsLeft: number, roundSeconds: number): number {
   const speed = Math.max(0, Math.min(1, secondsLeft / roundSeconds));
@@ -26,8 +33,15 @@ export function guessPoints(order: number, secondsLeft: number, roundSeconds: nu
   return Math.max(40, base - crowdTax);
 }
 
+/**
+ * Nobody solving it scores the drawer **nothing**. A drawing no one could name
+ * did not do the one job it had, and paying 45 for it — which is what the
+ * floor of this curve used to do — rewarded exactly the drawings that stall a
+ * room. Guessers already get zero in that case; the drawer now shares it.
+ */
 export function drawerPoints(correctCount: number, guesserCount: number): number {
   if (guesserCount <= 0) return 0;
+  if (correctCount <= 0) return 0;
   return Math.round(45 + (correctCount / guesserCount) * 65);
 }
 
@@ -185,6 +199,31 @@ export class Room {
     player.increaseScore(points);
     this.pushChat("correct", username, String(points), "all");
     return points;
+  }
+
+  /**
+   * Host-only penalty. Somebody shouted the answer across the room, or drew a
+   * word in the air, or typed it into the chat for a friend — none of which a
+   * server can detect, all of which a host watching the room can. Available in
+   * every phase, because the host usually notices a moment after the round it
+   * happened in has ended.
+   *
+   * Announced in the room chat rather than applied quietly: a score that moves
+   * on its own with no explanation reads as a bug, and a penalty nobody sees
+   * does not deter anybody.
+   */
+  public deductPoints(username: string, amount: number): { removed: number } | string {
+    const player = this.players.get(username);
+    if (!player) return "No such player in this room.";
+    if (player.score === 0) return `${username} has no points to take.`;
+    const removed = player.deductScore(amount);
+    this.pushChat(
+      "system",
+      "room",
+      `The host took ${removed} ${removed === 1 ? "point" : "points"} off ${username}.`,
+      "all",
+    );
+    return { removed };
   }
 
   public everyoneSolved(): boolean {

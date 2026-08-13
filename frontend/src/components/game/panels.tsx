@@ -427,6 +427,8 @@ export function HostDeck() {
         </p>
       )}
 
+      <PenaltyBox />
+
       {/* Ending the game shows everyone the standings and cannot be undone,
           so it asks once rather than sitting one click away from the primary. */}
       {!finished && room.round > 0 && (
@@ -481,6 +483,82 @@ export function HostDeck() {
           </AnimatePresence>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Host penalty.
+ *
+ * The server cannot see somebody shouting the answer across the room, mouthing
+ * it at a friend, or drawing it in the air. The host can. This is the only
+ * thing in the game that moves a score by hand, so it states the exact
+ * consequence on the button and announces itself in the room chat — a score
+ * that changes silently reads as a bug.
+ *
+ * Scores never go below zero, so asking for more than somebody has simply
+ * empties them.
+ */
+function PenaltyBox() {
+  const { room, send } = useStore();
+  const [who, setWho] = useState("");
+  const [amount, setAmount] = useState(25);
+  if (!room) return null;
+
+  const scored = room.standings.filter((s) => s.score > 0);
+  const target = scored.find((s) => s.username === who);
+  // The list changes as people score, so a stale selection is possible.
+  const valid = !!target && amount >= 1;
+  const willTake = target ? Math.min(target.score, amount) : 0;
+
+  if (scored.length === 0) {
+    return (
+      <div className="border-t border-line pt-4">
+        <p className="type-label text-ink-faint">Nobody has points to take yet</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2 border-t border-line pt-4">
+      <label className="type-label text-ink-dim" htmlFor="penalty-who">
+        Take points off
+      </label>
+      <div className="flex gap-2">
+        <select
+          id="penalty-who"
+          value={who}
+          onChange={(e) => setWho(e.target.value)}
+          className="type-num h-10 min-w-0 flex-1 border border-line bg-void px-2 text-[16px] text-ink focus:border-ink focus:outline-none sm:text-[13px]"
+        >
+          <option value="">Pick someone</option>
+          {scored.map((s) => (
+            <option key={s.username} value={s.username}>
+              {s.username} ({s.score})
+            </option>
+          ))}
+        </select>
+        <input
+          type="number"
+          min={1}
+          max={10000}
+          value={amount}
+          aria-label="Points to take off"
+          onChange={(e) => setAmount(Math.max(1, Math.floor(Number(e.target.value) || 0)))}
+          className="type-num h-10 w-20 shrink-0 border border-line bg-void px-2 text-[16px] text-ink focus:border-ink focus:outline-none sm:text-[13px]"
+        />
+      </div>
+      <button
+        type="button"
+        disabled={!valid}
+        onClick={() => {
+          send({ type: "score:deduct", payload: { username: who, amount } });
+          setWho("");
+        }}
+        className="type-label h-10 border border-line text-ink-dim transition-colors duration-150 hover:border-signal hover:text-signal active:scale-[0.98] disabled:pointer-events-none disabled:opacity-35"
+      >
+        {valid ? `Take ${willTake} off ${target!.username}` : "Take points off"}
+      </button>
     </div>
   );
 }

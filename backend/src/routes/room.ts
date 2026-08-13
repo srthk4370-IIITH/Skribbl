@@ -8,6 +8,7 @@ import { normalise } from "../utils/wordplay";
 import {
   canvasValidation,
   chatValidation,
+  deductValidation,
   settingsValidation,
   strokeValidation,
 } from "../utils/validation";
@@ -189,6 +190,23 @@ function handle(
     case "game:reset": {
       if (!isAdmin) return fail(ws, "Only the host can start a new game.");
       RoomController.resetGame(room);
+      return;
+    }
+
+    /* ------------------------------------------------------------ penalties */
+
+    case "score:deduct": {
+      if (!isAdmin) return fail(ws, "Only the host can take points off.");
+      const parsed = deductValidation(data.payload);
+      if (!parsed.success) return fail(ws, "That is not a number of points.");
+      const outcome = room.deductPoints(parsed.data.username, parsed.data.amount);
+      if (typeof outcome === "string") return fail(ws, outcome);
+      RoomController.broadcast(room, {
+        type: "score:deducted",
+        username: parsed.data.username,
+        points: outcome.removed,
+      });
+      RoomController.pushState(room);
       return;
     }
 

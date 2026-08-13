@@ -217,8 +217,10 @@ firewall, and everyone opens `http://192.168.1.42:5173`. Same wifi required.
 
 ## 7. Changing the words
 
-`backend/src/utils/words.ts` — that file and nothing else. 190 entries, plain
-lowercase strings, single words wherever possible. Edit, redeploy, done.
+`backend/src/utils/words.ts` — that file and nothing else. 165 entries, plain
+lowercase strings, single words wherever possible. Edit, redeploy, done. The
+five rules at the top of that file are worth reading before you add anything;
+each of them exists because an entry that broke it made a round unwinnable.
 
 The list is written for one room on one evening: IIIT Hyderabad, at a Decore
 event. So it is campus life and design work and nothing else — buildings,

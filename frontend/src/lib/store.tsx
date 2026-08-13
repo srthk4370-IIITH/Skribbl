@@ -36,6 +36,7 @@ export type Outbound =
   | { type: "round:end" }
   | { type: "game:end" }
   | { type: "game:reset" }
+  | { type: "score:deduct"; payload: { username: string; amount: number } }
   | { type: "guess"; value: string }
   | { type: "chat"; body: string }
   | { type: "stroke"; stroke: Stroke }

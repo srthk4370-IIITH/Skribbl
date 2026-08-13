@@ -27,6 +27,21 @@ export const settingsValidation = (patch: unknown) => {
   return schema.safeParse(patch);
 };
 
+/**
+ * Host penalty. The cap is deliberately generous — a host who wants to wipe
+ * somebody's whole score should be able to in one go — and the floor at 1
+ * stops a zero-point "deduction" from spamming the chat with a non-event.
+ */
+export const deductValidation = (data: unknown) => {
+  const schema = z
+    .object({
+      username: z.string().min(3).max(20),
+      amount: z.number().int().min(1).max(10_000),
+    })
+    .strict();
+  return schema.safeParse(data);
+};
+
 const point = z.object({ x: z.number(), y: z.number() });
 
 export const strokeValidation = (stroke: unknown) => {

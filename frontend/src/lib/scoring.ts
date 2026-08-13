@@ -11,7 +11,9 @@ export function guessPoints(order: number, secondsLeft: number, roundSeconds: nu
   return Math.max(40, base - crowdTax);
 }
 
+/** Nobody solving it scores the drawer nothing. See the server for why. */
 export function drawerPoints(correctCount: number, guesserCount: number): number {
   if (guesserCount <= 0) return 0;
+  if (correctCount <= 0) return 0;
   return Math.round(45 + (correctCount / guesserCount) * 65);
 }

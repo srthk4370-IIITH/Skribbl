@@ -3,22 +3,34 @@
  *
  * Written for one room on one evening: IIIT Hyderabad, drawn by people who
  * live there, at a Decore event. So it is two things and nothing else —
- * **campus life** and **design work**. A word earns its place if somebody in
- * the room grins before they have finished reading it.
+ * **campus life** and **design work**.
  *
- * Rules for adding a word:
- *   1. Could somebody put it on paper in eighty seconds and have the room name
- *      it? If not, it does not belong here. No abstractions.
- *   2. Lowercase, single spaces, letters only. The server lowercases guesses
- *      before comparing, so casing here only affects the reveal at round end.
- *   3. Prefer single words. Add a phrase only when the phrase is itself the
- *      picture: "mess tray" yes, "design system" no. Two or three words at the
- *      very most — every letter becomes a slot on a phone screen.
- *   4. Keep it unambiguous. If two people would draw it completely differently,
- *      guessers will never land on the same word. This is the rule that kills
- *      most funny ideas, and it should.
- *   5. Nothing that can only be drawn by writing the word out. "cgpa" is a
- *      guessing game about handwriting, not drawing.
+ * Rules for adding a word. Every one of these has killed an entry that seemed
+ * funny at the time, so read them before you add anything:
+ *
+ *   1. **It has to be a picture.** Not a name, not an idea, not a situation.
+ *      "clapperboard" yes. "hackathon" no — there is nothing to draw. The test
+ *      is whether somebody could put it on paper in eighty seconds and have
+ *      the room name it.
+ *
+ *   2. **Nothing that is only drawable by writing it.** Acronyms and proper
+ *      nouns — OBH, Felicity, CGPA — become a guessing game about somebody's
+ *      handwriting. Building names are the same trap: three halls on campus
+ *      all come out as "a building", and the room cannot tell which one you
+ *      meant.
+ *
+ *   3. **The drawing must name itself.** If the picture is a cat, the answer
+ *      cannot be "campus cat" — guessers type "cat", get rejected, and stop
+ *      trusting the game. Adjectives that do not change the drawing are out.
+ *
+ *   4. **No two entries may draw the same.** Every near-duplicate makes both
+ *      of them worse: "poster", "book cover" and "wall poster" are all a
+ *      rectangle, and whoever gets one of them cannot win. One survives, the
+ *      rest go.
+ *
+ *   5. Lowercase, single spaces, letters only. Prefer single words; two or
+ *      three at the very most, because every letter becomes a slot on a phone
+ *      screen.
  *
  * Unlike NoLift, the pen lifts here — separate strokes, dotted things and
  * scattered parts are all fine, so this list can be more detailed than that
@@ -26,165 +38,139 @@
  *
  * The headings are only for your eyes. The game picks uniformly at random from
  * the whole array and will not repeat a word inside a room until the list runs
- * out, so a short list means repeats sooner.
+ * out, so a short list means repeats sooner. A short *good* list still beats a
+ * long one padded with entries nobody can guess.
  *
- * NOTE FOR WHOEVER RUNS THIS: campus names change. Check the campus, hostel
- * and mess blocks against what things are actually called this year before an
- * event, and edit freely.
+ * NOTE FOR WHOEVER RUNS THIS: check the campus and mess blocks against what
+ * things are actually called this year before an event, and edit freely.
  *
  * This list is never sent to any client, the host included. Only a bcrypt hash
  * of the current word ever leaves the server.
  */
 export const WORDS: string[] = [
-  /* ---------------------------------------------------------------- campus
-     Buildings and landmarks. Drawn as the shape everybody pictures. */
-  "vindhya",
-  "himalaya",
-  "nilgiri",
+  /* ------------------------------------------------------- campus and sport
+     Only things with a shape of their own. Hall names are deliberately absent:
+     see rule 2. */
   "main gate",
   "cycle stand",
+  "amphitheatre",
+  "notice board",
+  "water cooler",
   "basketball court",
   "cricket net",
-  "badminton court",
-  "amphitheatre",
-  "football ground",
-  "campus cat",
-  "campus dog",
+  "cricket bat",
+  "shuttlecock",
+  "table tennis",
   "peacock",
-  "water cooler",
-  "notice board",
-  "lab door",
-  "server room",
-  "parking lot",
-  "speed breaker",
-  "campus shuttle",
+  "id card",
+  "lanyard",
 
   /* ---------------------------------------------------------------- hostel */
-  "obh",
-  "nbh",
-  "bakul nivas",
-  "palash nivas",
-  "parijat nivas",
   "bunk bed",
+  "unmade bed",
   "study table",
+  "table lamp",
   "ceiling fan",
   "bucket bath",
   "laundry pile",
   "clothes line",
   "extension board",
-  "table lamp",
-  "wall poster",
   "instant noodles",
   "electric kettle",
   "alarm clock",
-  "unmade bed",
-  "roommate asleep",
-  "corridor cricket",
+  "flip flops",
 
   /* ------------------------------------------------------------------ mess */
   "mess tray",
-  "kadamba",
-  "yuktahar",
-  "juice canteen",
   "chai glass",
   "samosa",
   "dosa",
   "idli",
-  "curd rice",
-  "paratha",
-  "vada",
   "gulab jamun",
   "ice cream cone",
   "water bottle",
-  "steel plate",
-  "long queue",
 
-  /* ------------------------------------------------------------- academics */
+  /* -------------------------------------------------------- acads and labs */
   "lecture hall",
   "whiteboard",
   "projector",
   "laptop",
+  "monitor",
+  "keyboard",
+  "mouse",
+  "usb drive",
   "backpack",
   "notebook",
+  "clipboard",
   "sticky note",
-  "highlighter",
+  "push pin",
+  "paper clip",
   "calculator",
-  "answer sheet",
-  "question paper",
+  "bookshelf",
   "graduation cap",
   "certificate",
   "trophy",
   "medal",
-  "bookshelf",
-  "library desk",
   "coffee cup",
   "empty battery",
   "rubber duck",
   "tangled earphones",
-  "loading spinner",
+  "microscope",
+  "test tube",
+  "lab coat",
+  "circuit board",
+  "soldering iron",
+  "drone",
+  "vr headset",
 
-  /* -------------------------------------------------------------- felicity */
-  "felicity",
+  /* ---------------------------------------------------------------- felicity
+     The fest itself is not here — it is a name, not a picture. What is here is
+     the stuff you can actually see on the night. */
   "stage lights",
-  "open mic",
   "microphone",
   "guitar",
   "drum",
   "speaker",
   "dj console",
   "confetti",
-  "photo booth",
-  "camera flash",
   "wristband",
   "food stall",
   "fairy lights",
-  "hackathon",
   "flag",
 
-  /* ---------------------------------------------------------- design tools
-     Decore's own subject. Everything here is a thing you can hold or see. */
+  /* ------------------------------------------------------------ design tools
+     Decore's own subject. Everything here is a thing you can hold. */
   "paintbrush",
   "pencil",
   "crayon",
   "marker",
   "eraser",
   "ruler",
+  "set square",
+  "protractor",
+  "french curve",
   "compass",
   "scissors",
   "sketchbook",
   "easel",
-  "canvas",
   "palette",
   "paint tube",
+  "paint roller",
+  "spray can",
   "ink bottle",
   "quill",
   "stamp",
-  "sticker",
   "glue stick",
+  "sticky tape",
   "drawing tablet",
-  "stylus",
   "colour wheel",
-  "mood board",
-  "grid paper",
   "swatch card",
+  "grid paper",
+  "printer",
 
-  /* ------------------------------------------------------------ design work */
-  "logo",
-  "poster",
-  "banner",
-  "business card",
-  "billboard",
-  "magazine cover",
-  "book cover",
-  "album cover",
-  "wireframe",
-  "storyboard",
-  "mockup",
-  "thumbnail",
-  "pixel art",
-  "gradient",
-  "drop shadow",
-  "speech bubble",
+  /* ------------------------------------------------------------ on a screen
+     Interface furniture. Every one of these has a shape everybody has seen a
+     thousand times, which is exactly why they work. */
   "hamburger menu",
   "toggle switch",
   "progress bar",
@@ -192,41 +178,45 @@ export const WORDS: string[] = [
   "shopping cart",
   "trash can",
   "magic wand",
+  "eyedropper",
   "star rating",
   "broken image",
+  "speech bubble",
   "qr code",
   "barcode",
+  "wireframe",
+  "storyboard",
+  "pixel art",
+  "gradient",
+  "drop shadow",
   "crop marks",
+  "banner",
+  "billboard",
+  "business card",
 
   /* ------------------------------------------------------- cameras and film */
   "camera",
   "tripod",
   "lens",
+  "ring light",
   "film strip",
   "clapperboard",
-  "green screen",
-  "ring light",
   "headphones",
-  "microphone stand",
   "vinyl record",
   "cassette",
   "polaroid",
 
   /* -------------------------------------------------------------- hyderabad */
   "biryani",
-  "irani chai",
-  "osmania biscuit",
   "charminar",
   "golconda fort",
+  "buddha statue",
   "auto rickshaw",
   "metro train",
-  "hussain sagar",
-  "buddha statue",
   "pearl necklace",
   "traffic jam",
-  "monsoon puddle",
 
-  /* ------------------------------------------------------------------- life */
+  /* -------------------------------------------------------------- every day */
   "bicycle",
   "scooter",
   "skateboard",
@@ -234,13 +224,15 @@ export const WORDS: string[] = [
   "sunglasses",
   "wristwatch",
   "wallet",
-  "power bank",
-  "wifi router",
   "phone charger",
+  "wifi router",
+  "envelope",
+  "stopwatch",
+  "hourglass",
+  "calendar",
   "paper plane",
   "kite",
   "campfire",
-  "full moon",
   "sunrise",
   "potted plant",
   "cactus",

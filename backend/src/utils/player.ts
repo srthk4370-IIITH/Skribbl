@@ -19,6 +19,20 @@ export class Player {
     this.score += points;
   }
 
+  /**
+   * Host penalty. Returns how much actually came off, which is less than what
+   * was asked for when it would have taken the player below zero.
+   *
+   * Scores never go negative: the standings bar on the results screen is drawn
+   * as a fraction of the top score, so a negative would render inside-out, and
+   * "minus forty" is not a thing anybody wants to explain at a party.
+   */
+  public deductScore(points: number): number {
+    const removed = Math.min(this.score, Math.max(0, points));
+    this.score -= removed;
+    return removed;
+  }
+
   public getScore(): number {
     return this.score;
   }
