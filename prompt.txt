@@ -1,0 +1,47 @@
+We are trying to make the skribbl game. It is a bit different than the real skirbbl game but the gameplay should be similar.
+
+Similarities:
+- One player draws the others guess, the points earned are based on how fast the players guessed, and how many players guessed.
+- The player draws on a canvas which is broadcasted.
+
+Differences:
+- The game is not played in order, there should be a separate drawer queue, and players only in the drawer queue can draw. A person can add themselves in the drawer queue such that the queue should remain unique (i.e. if a player is in the queue he cannot be added again). A person can also be added by the room owner (which has to be a admin)
+- The room creation and game starting can only be done by admin, admin is not part of the game at all, they cannot draw or guess, but they supervise and control the flow of game.
+- There is no choice of word given to the drawer, they have to draw the given word.
+- There should be minimal points difference between points won when drawer, or guesser.
+- The bcrypted answer should also be broadcasted at the start of the round (use bcrypt library) and checked with each guess, only when a guess is passed through bcrypt, it should go to the backend for one more check and then broadcasted. Verification of answer should mostly be done, on client side only, and the chats should be handled in such a way so it doesn't overwehlem the server. 
+
+The flow of the game architecture:
+Auth:
+- username is the unique identifier, and on authentication, jwt token is generated, so each username is stateful but only till the server is running as we are using in memory database only.
+- A special username for admins are reserved which should have a password (this is not made yet but should be there)
+
+Room:
+- Room can only be created by admin.
+- It can be joined by any amount of players. 
+- The room owner doesn't participate in the actual game but controls the game.
+- Each room must have a drawer queue, which shows what people are going to draw next.
+
+Game:
+- The no of rounds, and other specifics of the game can only be selected by the room owner (admin).
+- A drawer from the drawer queue draws while others guess.
+- After certain number of rounds as selected by the owner before game ends and the leaderboard is shown.
+
+
+Things to ponder on? These should not be implemented but thought and discussed first:
+- Should the canvas broadcasting be done through different pub/sub or websocket connection? So that it doesn't affect traffic on the main websocket. Describe pros/cons
+- The current backend is stable and working, what changes should be made and why? This is keeping in mind, that the game is not for production deployment but for event organization main game.
+
+
+What you have to do right now?
+- Make the whole frontend in React - it is initialized in Frontend Folder and the Referneces are in References folder. The UI/UX should be appealing and filled with animation and motion. It should look like a game by design club.
+- Check the backend. You should not connect backend and frontend yet, generate the frontend only for now and analyze the backend and the requirements, do not change it at all, put whatever question, points, answers for 'Things to ponder on?', and any clarification you need in discuss.md file.
+
+
+UI/UX direction:
+- Game should be design heavy not text heavy at all.
+- No Generic elements should be used at all but instead references should be analysed and replicated.
+- Animations should be there, and scrolled based but should not a overpowering the game, they should be intentional and appealing. 
+- No small supporting texts with no use should be there,
+
+Use all the skills made available to you, Taste Skill, and Emil Kowalski skill (if not there communicate through AskUserQuestions)

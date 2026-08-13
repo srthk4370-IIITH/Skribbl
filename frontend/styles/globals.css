@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap");
+@import "tailwindcss";
+
+/*
+  DECORE / SCRAWL - design tokens
+  One theme, locked dark. One accent (--signal). One semantic state colour (--correct).
+  One radius system: sharp (0). Pixel aesthetic forbids soft corners.
+*/
+
+@theme {
+  --color-void: #131311;
+  --color-surface: #1c1c19;
+  --color-surface-2: #232320;
+  --color-line: #3b3b37;
+  --color-line-bright: #55554f;
+  --color-ink: #e8e8c6;
+  --color-ink-dim: #8f8f7c;
+  --color-ink-faint: #5e5e52;
+  --color-signal: #ff4d2e;
+  --color-signal-dim: #a8321e;
+  --color-correct: #9be564;
+
+  --font-display: "Silkscreen", "Courier New", monospace;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-none: 0px;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    background: var(--color-void);
+    -webkit-font-smoothing: antialiased;
+    /* Phones must not re-flow the type when the device is turned. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    /* The canvas is pinned to the viewport during a round; rubber-banding the
+       page behind it is only ever an accident. */
+    overscroll-behavior-y: none;
+  }
+
+  /* No 300ms wait and no grey flash on controls people tap repeatedly. */
+  button,
+  a,
+  input,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-void);
+  }
+
+  /* Sharp, high-contrast focus. Never removed, never invisible. */
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea {
+    font-family: var(--font-mono);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-faint);
+  }
+}
+
+@layer utilities {
+  /* Pixel-perfect display type: no antialiasing softness, wide tracking. */
+  .type-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .type-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Stepped "pixel" edge used instead of border-radius on primary surfaces. */
+  .pixel-corners {
+    clip-path: polygon(
+      6px 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      0 calc(100% - 6px),
+      0 6px
+    );
+  }
+
+  .pixel-shadow {
+    box-shadow: 4px 4px 0 0 var(--color-void), 4px 4px 0 1px var(--color-line);
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      rgba(0, 0, 0, 0.22) 3px 4px
+    );
+  }
+
+  .grid-field {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-line) 45%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-line) 45%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 44px 44px;
+  }
+}
+
+/* Constant-motion decoration only. Everything positional lives in Motion and is
+   gated on useReducedMotion. */
+@keyframes marquee-track {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
