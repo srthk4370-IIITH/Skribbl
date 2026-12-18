@@ -2,7 +2,7 @@
 
 One player draws, everybody else guesses. Points go to whoever gets it fastest, and to the drawer for how many people got it at all.
 
-The difference from the game it borrows from: turns are not a fixed rotation. There is a separate draw queue, so the next drawer is whoever is up next in it rather than whoever happens to sit next in the circle.
+The difference from the game it borrows from: turns are not a fixed rotation. Players add themselves to a draw queue, and only people in the queue draw. A host opens the room and runs the game without playing in it.
 
 Strokes are broadcast about twenty-five times a second, so the canvas moves while the drawer is still moving.
 
@@ -15,7 +15,7 @@ cd backend  && bun install && bun --hot index.ts   # http://localhost:3000
 cd frontend && bun install && bun dev              # http://localhost:5173
 ```
 
-Open the frontend, pick a name, and you are in the next round.
+Open the frontend. The host creates a room, and everyone else joins it with a name.
 
 ## Stack
 
@@ -32,4 +32,4 @@ For a real deployment, see [deploy.md](deploy.md). The backend ships with a Dock
 
 ## Design notes
 
-[discuss.md](discuss.md) has the decisions behind the draw queue and the scoring.
+[discuss.md](discuss.md) has the decisions behind the canvas broadcasting and the game rules.
